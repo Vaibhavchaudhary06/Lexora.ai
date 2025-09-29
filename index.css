@@ -1,0 +1,71 @@
+/* Basic resets */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root { height: 100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+/* App root */
+.app-root { min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
+.app-root.light { background: #f7f7fb; color: #111; }
+.app-root.dark { background: #0f1724; color: #e6eef8; }
+
+/* Header */
+.header { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; border-bottom:1px solid rgba(0,0,0,0.06); }
+.app-root.dark .header { border-color: rgba(255,255,255,0.06); }
+.logo { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:1.1rem; }
+.logo .mark { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background: linear-gradient(135deg,#6f8cff,#6fe2c1); color:white; font-weight:700; }
+
+/* Container layout */
+.container { display:flex; gap:1rem; padding:1rem; flex:1; }
+@media (max-width:900px) {
+  .container { flex-direction:column; padding:0.75rem; }
+}
+
+/* Left / Right columns */
+.left-panel { flex: 1; background: rgba(255,255,255,0.9); border-radius:10px; padding:1rem; min-width:320px; box-shadow: 0 6px 20px rgba(16,24,40,0.06); }
+.app-root.dark .left-panel { background: rgba(10,16,24,0.6); box-shadow: none; }
+.right-panel { flex: 1.2; background: rgba(255,255,255,0.95); border-radius:10px; padding:1rem; min-width:360px; box-shadow: 0 6px 20px rgba(16,24,40,0.06); }
+.app-root.dark .right-panel { background: rgba(6,10,14,0.6); }
+
+/* Tabs */
+.tabs { display:flex; gap:.5rem; margin-bottom:0.75rem; flex-wrap:wrap; }
+.tab { padding:.5rem .75rem; border-radius:8px; cursor:pointer; font-size:.95rem; border:1px solid transparent; }
+.tab.active { background: linear-gradient(90deg,#f0f4ff,#eef7f6); border-color: rgba(16,24,40,0.06); }
+.app-root.dark .tab.active { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.06); }
+
+/* Inputs */
+.input-area { width:100%; min-height:220px; border-radius:8px; padding:0.75rem; border:1px dashed rgba(16,24,40,0.06); background:transparent; resize:vertical; font-size:0.95rem; color:inherit; }
+.app-root.dark .input-area { border-color: rgba(255,255,255,0.06); }
+.controls { display:flex; gap:.5rem; margin-top:.75rem; align-items:center; }
+.btn { padding:.55rem .85rem; border-radius:8px; border: none; cursor:pointer; font-weight:600; }
+.btn.primary { background: linear-gradient(90deg,#5b8cff,#6fe2c1); color:white; }
+.btn.secondary { background:transparent; border:1px solid rgba(16,24,40,0.08); color:inherit; }
+.app-root.dark .btn.secondary { border-color: rgba(255,255,255,0.06); }
+
+/* Results */
+.results-tabs { display:flex; gap:.5rem; margin-bottom:0.75rem; }
+.panel-body { min-height:260px; max-height:60vh; overflow:auto; padding:.75rem; border-radius:8px; border:1px solid rgba(16,24,40,0.04); background:transparent; }
+.app-root.dark .panel-body { border-color: rgba(255,255,255,0.04); }
+
+/* bullets */
+.bullets { margin-left: 1rem; margin-top: .5rem; }
+.keyword-pill { display:inline-block; padding:.3rem .5rem; margin:.25rem .25rem 0 0; border-radius:999px; border:1px solid rgba(16,24,40,0.06); font-size:.85rem; }
+
+/* loader */
+.loader { display:flex; gap:.5rem; align-items:center; }
+.spinner { width:18px; height:18px; border-radius:50%; border:3px solid rgba(0,0,0,0.08); border-top-color: rgba(0,0,0,0.35); animation:spin 1s linear infinite; }
+.app-root.dark .spinner { border:3px solid rgba(255,255,255,0.06); border-top-color: rgba(255,255,255,0.6); }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* footer */
+.footer { padding: .6rem 1.5rem; text-align:center; font-size:.85rem; opacity:.75; border-top:1px solid rgba(0,0,0,0.03); }
+.app-root.dark .footer { border-color: rgba(255,255,255,0.03); }
+
+/* small helpers */
+.small { font-size:.88rem; color:inherit; opacity:.9; }
+
+/* input file */
+.file-input { display:flex; gap:.5rem; align-items:center; }
+
+/* responsive tweaks */
+@media (max-width:520px) {
+  .left-panel, .right-panel { padding:.6rem; border-radius:8px; }
+}
